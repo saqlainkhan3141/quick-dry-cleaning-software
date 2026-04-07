@@ -1,0 +1,19 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.pks
+*.pkb
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project-specific ignores
+uploads/
+/tmp/
+*.log

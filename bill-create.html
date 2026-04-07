@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create Bill - Quick Dry Cleaning Billing Management">
+  <title>Create Bill - Quick Dry Cleaning</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👔</text></svg>">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-sm">👔</div>
+        <div class="brand">
+          <span class="brand-name">Quick Dry Cleaning</span>
+          <span class="brand-sub">Billing System</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <a href="#" class="nav-item" id="dashboardLink">
+            <span class="nav-icon">📊</span>
+            Dashboard
+          </a>
+          <a href="bill-create.html" class="nav-item active">
+            <span class="nav-icon">➕</span>
+            Create Bill
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card" id="logoutBtn" title="Click to logout">
+          <div class="user-avatar">U</div>
+          <div class="user-info">
+            <div class="user-name">User</div>
+            <div class="user-role">Role</div>
+          </div>
+          <span style="color: var(--gray-400); font-size: 1.1rem;">⏻</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+          <div>
+            <h1 class="page-title">Create New Bill</h1>
+            <p class="page-subtitle">Fill in the details below</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <form id="billForm">
+          <div class="bill-form-container">
+            <div class="bill-form-header">
+              <h3>📝 Customer & Order Details</h3>
+            </div>
+            <div class="bill-form-body">
+              <!-- Customer Info -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="outletSelect">Outlet *</label>
+                  <select id="outletSelect" required>
+                    <option value="">Select Outlet</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="customerName">Customer Name *</label>
+                  <input type="text" id="customerName" placeholder="Enter customer name" required>
+                </div>
+                <div class="form-group">
+                  <label for="customerPhone">Phone Number *</label>
+                  <input type="tel" id="customerPhone" placeholder="Enter phone number" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="deliveryDate">Expected Delivery Date</label>
+                  <input type="date" id="deliveryDate">
+                </div>
+                <div class="form-group">
+                  <label for="paymentStatus">Payment Status</label>
+                  <select id="paymentStatus">
+                    <option value="unpaid">Unpaid</option>
+                    <option value="paid">Paid</option>
+                    <option value="partial">Partial</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="taxPercent">GST %</label>
+                  <input type="number" id="taxPercent" value="18" min="0" max="100" onchange="recalcTotals()">
+                </div>
+              </div>
+
+              <!-- Service Items -->
+              <div class="items-section">
+                <h4>🧥 Service Items</h4>
+                <table class="items-table">
+                  <thead>
+                    <tr>
+                      <th style="width:30%">Service</th>
+                      <th style="width:20%">Custom Name</th>
+                      <th style="width:10%">Qty</th>
+                      <th style="width:15%">Price (₹)</th>
+                      <th style="width:15%">Total</th>
+                      <th style="width:10%"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="itemsTableBody">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                </table>
+                <button type="button" id="addItemBtn" class="add-item-btn">
+                  ➕ Add Item
+                </button>
+              </div>
+
+              <!-- Totals -->
+              <div class="bill-totals">
+                <div class="totals-box">
+                  <div class="totals-row">
+                    <span>Subtotal</span>
+                    <span id="subtotalDisplay">₹0</span>
+                  </div>
+                  <div class="totals-row">
+                    <span>GST</span>
+                    <span id="taxDisplay">₹0</span>
+                  </div>
+                  <div class="totals-row total">
+                    <span>Grand Total</span>
+                    <span id="grandTotalDisplay">₹0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notes -->
+              <div class="form-row" style="margin-top: 20px">
+                <div class="form-group" style="grid-column: 1 / -1">
+                  <label for="billNotes">Notes (Optional)</label>
+                  <textarea id="billNotes" rows="3" placeholder="Any special instructions..." style="padding: 12px 14px; border: 1.5px solid var(--gray-200); border-radius: var(--radius); font-size: 0.9375rem; resize: vertical;"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="bill-form-footer">
+              <button type="button" class="btn btn-secondary" onclick="history.back()">Cancel</button>
+              <button type="submit" class="btn btn-primary">
+                ✅ Create Bill
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/bill-create.js"></script>
+
+  <script>
+    // Set dashboard link based on role
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = QDC.getCurrentUser();
+      if (user) {
+        const link = document.getElementById('dashboardLink');
+        if (link) link.href = user.role === 'admin' ? 'admin.html' : 'manager.html';
+      }
+    });
+  </script>
+</body>
+</html>

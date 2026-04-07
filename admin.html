@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Dashboard - Quick Dry Cleaning Billing Management">
+  <title>Admin Dashboard - Quick Dry Cleaning</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👔</text></svg>">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-sm">👔</div>
+        <div class="brand">
+          <span class="brand-name">Quick Dry Cleaning</span>
+          <span class="brand-sub">Admin Panel</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <a href="admin.html" class="nav-item active">
+            <span class="nav-icon">📊</span>
+            Dashboard
+          </a>
+          <a href="bill-create.html" class="nav-item">
+            <span class="nav-icon">➕</span>
+            Create Bill
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Management</div>
+          <a href="#" class="nav-item" onclick="showToast('info', 'Coming Soon', 'Outlet management will be available soon')">
+            <span class="nav-icon">🏪</span>
+            Outlets
+          </a>
+          <a href="#" class="nav-item" onclick="showToast('info', 'Coming Soon', 'Staff management will be available soon')">
+            <span class="nav-icon">👥</span>
+            Staff
+          </a>
+          <a href="#" class="nav-item" onclick="showToast('info', 'Coming Soon', 'Reports will be available soon')">
+            <span class="nav-icon">📈</span>
+            Reports
+          </a>
+          <a href="#" class="nav-item" onclick="if(confirm('Are you sure? This will delete all custom bills and reset to the default 50 demo bills.')) QDC.reset()">
+            <span class="nav-icon">🔄</span>
+            Refresh Demo Data
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card" id="logoutBtn" title="Click to logout">
+          <div class="user-avatar">AU</div>
+          <div class="user-info">
+            <div class="user-name">Admin User</div>
+            <div class="user-role">Administrator</div>
+          </div>
+          <span style="color: var(--gray-400); font-size: 1.1rem;">⏻</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+          <div>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Overview of all outlets</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <a href="bill-create.html" class="btn btn-primary btn-sm">➕ New Bill</a>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <!-- Outlet Filter Chips -->
+        <div id="outletFilter" class="outlet-selector"></div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card blue" style="animation-delay: 0s">
+            <div class="stat-header">
+              <div class="stat-icon">💰</div>
+              <span class="stat-change up">Today</span>
+            </div>
+            <div class="stat-value" id="statTodayRevenue">₹0</div>
+            <div class="stat-label"><span id="statTodayBills">0</span> bills today</div>
+          </div>
+
+          <div class="stat-card green" style="animation-delay: 0.1s">
+            <div class="stat-header">
+              <div class="stat-icon">📅</div>
+              <span class="stat-change up">This Month</span>
+            </div>
+            <div class="stat-value" id="statMonthRevenue">₹0</div>
+            <div class="stat-label"><span id="statTotalBills">0</span> total bills</div>
+          </div>
+
+          <div class="stat-card orange" style="animation-delay: 0.2s">
+            <div class="stat-header">
+              <div class="stat-icon">⏳</div>
+            </div>
+            <div class="stat-value" id="statPendingPayment">₹0</div>
+            <div class="stat-label" id="statUnpaidCount">0 unpaid bills</div>
+          </div>
+
+          <div class="stat-card red" style="animation-delay: 0.3s">
+            <div class="stat-header">
+              <div class="stat-icon">📦</div>
+            </div>
+            <div class="stat-value" id="statPendingDelivery">0</div>
+            <div class="stat-label" id="statReadyPickup">0 ready for pickup</div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>📊 Revenue (Last 7 Days)</h3>
+            <div id="revenueChart"></div>
+          </div>
+          <div class="chart-card">
+            <h3>🏪 Revenue by Outlet (This Month)</h3>
+            <div id="outletBreakdown"></div>
+          </div>
+        </div>
+
+        <!-- Bills Table -->
+        <div class="table-container">
+          <div class="table-header">
+            <h3>📋 Recent Bills</h3>
+            <div class="table-actions">
+              <div class="search-input">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="billSearch" placeholder="Search bills, customers...">
+              </div>
+              <select class="filter-select" id="statusFilter">
+                <option value="">All Status</option>
+                <option value="paid">Paid</option>
+                <option value="unpaid">Unpaid</option>
+                <option value="partial">Partial</option>
+              </select>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Bill #</th>
+                <th>Customer</th>
+                <th>Outlet</th>
+                <th>Amount</th>
+                <th>Payment</th>
+                <th>Delivery</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="billsTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

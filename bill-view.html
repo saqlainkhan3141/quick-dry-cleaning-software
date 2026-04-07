@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bill View - Quick Dry Cleaning Billing Management">
+  <title>Bill Details - Quick Dry Cleaning</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👔</text></svg>">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-sm">👔</div>
+        <div class="brand">
+          <span class="brand-name">Quick Dry Cleaning</span>
+          <span class="brand-sub">Bill Details</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <a href="#" class="nav-item" id="dashboardLink">
+            <span class="nav-icon">📊</span>
+            Dashboard
+          </a>
+          <a href="bill-create.html" class="nav-item">
+            <span class="nav-icon">➕</span>
+            Create Bill
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card" id="logoutBtn" title="Click to logout">
+          <div class="user-avatar">U</div>
+          <div class="user-info">
+            <div class="user-name">User</div>
+            <div class="user-role">Role</div>
+          </div>
+          <span style="color: var(--gray-400); font-size: 1.1rem;">⏻</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header no-print">
+        <div class="header-left">
+          <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+          <div>
+            <h1 class="page-title">Bill Details</h1>
+            <p class="page-subtitle">View and manage bill</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-secondary btn-sm" id="backBtn">← Back</button>
+          <button class="btn btn-secondary btn-sm" id="printBtn">🖨️ Print</button>
+          <span id="adminActions" class="hidden" style="display: inline-flex; gap: 8px;">
+            <button class="btn btn-primary btn-sm" id="editBtn">✏️ Edit</button>
+            <button class="btn btn-danger btn-sm" id="deleteBtn">🗑️ Delete</button>
+          </span>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <!-- Edit Panel (Admin Only) -->
+        <div id="editPanel" class="bill-form-container no-print" style="display: none; margin-bottom: 24px;">
+          <div class="bill-form-header">
+            <h3>✏️ Edit Bill</h3>
+          </div>
+          <div class="bill-form-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="editPaymentStatus">Payment Status</label>
+                <select id="editPaymentStatus">
+                  <option value="unpaid">Unpaid</option>
+                  <option value="paid">Paid</option>
+                  <option value="partial">Partial</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="editDeliveryStatus">Delivery Status</label>
+                <select id="editDeliveryStatus">
+                  <option value="pending">Pending</option>
+                  <option value="ready">Ready for Pickup</option>
+                  <option value="delivered">Delivered</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="editAmountPaid">Amount Paid (₹)</label>
+                <input type="number" id="editAmountPaid" min="0">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="grid-column: 1 / -1">
+                <label for="editNotes">Notes</label>
+                <textarea id="editNotes" rows="2" style="padding: 12px 14px; border: 1.5px solid var(--gray-200); border-radius: var(--radius); font-size: 0.9375rem; resize: vertical;"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="bill-form-footer">
+            <button class="btn btn-primary btn-sm" id="saveBtn">💾 Save Changes</button>
+          </div>
+        </div>
+
+        <!-- Bill Receipt -->
+        <div class="bill-receipt">
+          <div class="bill-receipt-header">
+            <div class="receipt-logo">👔 Quick Dry Cleaning</div>
+            <div class="receipt-address">Professional Dry Cleaning & Laundry Services</div>
+            <div style="margin-top: 16px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+              <span id="paymentBadge"></span>
+              <span id="deliveryBadge"></span>
+            </div>
+          </div>
+
+          <div class="bill-receipt-info">
+            <div class="info-group">
+              <label>Bill Number</label>
+              <p id="billNumber">-</p>
+            </div>
+            <div class="info-group">
+              <label>Date</label>
+              <p id="billDate">-</p>
+            </div>
+            <div class="info-group">
+              <label>Customer</label>
+              <p id="customerName">-</p>
+              <p style="font-size: 0.8125rem; color: var(--gray-500); font-weight: 400" id="customerPhone">-</p>
+            </div>
+            <div class="info-group">
+              <label>Outlet</label>
+              <p id="outletName">-</p>
+              <p style="font-size: 0.8125rem; color: var(--gray-500); font-weight: 400" id="managerName">-</p>
+            </div>
+          </div>
+
+          <div class="bill-receipt-items">
+            <table class="data-table" style="margin-bottom: 0">
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th style="text-align:center">Qty</th>
+                  <th style="text-align:right">Rate</th>
+                  <th style="text-align:right">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="viewItemsBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+
+            <div class="bill-totals" style="margin-top: 16px">
+              <div class="totals-box">
+                <div class="totals-row">
+                  <span>Subtotal</span>
+                  <span id="viewSubtotal">₹0</span>
+                </div>
+                <div class="totals-row">
+                  <span>GST</span>
+                  <span id="viewTax">₹0</span>
+                </div>
+                <div class="totals-row total">
+                  <span>Grand Total</span>
+                  <span id="viewGrandTotal">₹0</span>
+                </div>
+                <div class="totals-row" style="margin-top: 8px;">
+                  <span>Amount Paid</span>
+                  <span id="viewAmountPaid" style="color: var(--success)">₹0</span>
+                </div>
+                <div class="totals-row">
+                  <span>Balance Due</span>
+                  <span id="viewBalance">₹0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding: 16px 32px; border-top: 1px solid var(--gray-100);">
+            <div style="display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--gray-500);">
+              <span>📅 Expected Delivery: <strong id="viewDeliveryDate">-</strong></span>
+            </div>
+          </div>
+
+          <div id="notesSection" style="display: none; padding: 16px 32px; border-top: 1px solid var(--gray-100);">
+            <p style="font-size: 0.75rem; color: var(--gray-400); text-transform: uppercase; font-weight: 600; margin-bottom: 4px;">Notes</p>
+            <p id="viewNotes" style="font-size: 0.875rem; color: var(--gray-600);"></p>
+          </div>
+
+          <div class="bill-receipt-footer">
+            <p>Thank you for choosing Quick Dry Cleaning! 🙏</p>
+            <p style="font-size: 0.75rem; color: var(--gray-400); margin-top: 4px;">This is a computer-generated bill</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/bill-view.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = QDC.getCurrentUser();
+      if (user) {
+        const link = document.getElementById('dashboardLink');
+        if (link) link.href = user.role === 'admin' ? 'admin.html' : 'manager.html';
+
+        // Show admin actions
+        if (user.role === 'admin') {
+          const aa = document.getElementById('adminActions');
+          if (aa) { aa.classList.remove('hidden'); aa.style.display = 'inline-flex'; }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manager Dashboard - Quick Dry Cleaning Billing Management">
+  <title>Manager Dashboard - Quick Dry Cleaning</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👔</text></svg>">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-sm">👔</div>
+        <div class="brand">
+          <span class="brand-name">Quick Dry Cleaning</span>
+          <span class="brand-sub">Manager Panel</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <a href="manager.html" class="nav-item active">
+            <span class="nav-icon">📊</span>
+            Dashboard
+          </a>
+          <a href="bill-create.html" class="nav-item">
+            <span class="nav-icon">➕</span>
+            Create Bill
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card" id="logoutBtn" title="Click to logout">
+          <div class="user-avatar">MU</div>
+          <div class="user-info">
+            <div class="user-name">Manager</div>
+            <div class="user-role">Outlet Manager</div>
+          </div>
+          <span style="color: var(--gray-400); font-size: 1.1rem;">⏻</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+          <div>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle" id="outletLabel">Outlet</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <a href="bill-create.html" class="btn btn-primary btn-sm">➕ New Bill</a>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <a href="bill-create.html" class="quick-action-card">
+            <div class="action-icon">📝</div>
+            <div class="action-text">
+              <h4>Create New Bill</h4>
+              <p>Create a new customer bill</p>
+            </div>
+          </a>
+          <div class="quick-action-card" onclick="document.getElementById('billSearch').focus()">
+            <div class="action-icon">🔍</div>
+            <div class="action-text">
+              <h4>Search Bills</h4>
+              <p>Find a bill by customer or number</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-header">
+              <div class="stat-icon">💰</div>
+              <span class="stat-change up">Today</span>
+            </div>
+            <div class="stat-value" id="statTodayRevenue">₹0</div>
+            <div class="stat-label"><span id="statTodayBills">0</span> bills today</div>
+          </div>
+
+          <div class="stat-card orange">
+            <div class="stat-header">
+              <div class="stat-icon">⏳</div>
+            </div>
+            <div class="stat-value" id="statPendingPayment">₹0</div>
+            <div class="stat-label">Pending Payments</div>
+          </div>
+
+          <div class="stat-card red">
+            <div class="stat-header">
+              <div class="stat-icon">📦</div>
+            </div>
+            <div class="stat-value" id="statPendingDelivery">0</div>
+            <div class="stat-label">Pending Delivery</div>
+          </div>
+        </div>
+
+        <!-- Bills Table -->
+        <div class="table-container">
+          <div class="table-header">
+            <h3>📋 Your Bills</h3>
+            <div class="table-actions">
+              <div class="search-input">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="billSearch" placeholder="Search bills, customers...">
+              </div>
+              <select class="filter-select" id="statusFilter">
+                <option value="">All Status</option>
+                <option value="paid">Paid</option>
+                <option value="unpaid">Unpaid</option>
+                <option value="partial">Partial</option>
+              </select>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Bill #</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Payment</th>
+                <th>Delivery</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="billsTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/manager.js"></script>
+</body>
+</html>
